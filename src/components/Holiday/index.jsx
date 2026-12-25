@@ -10,6 +10,7 @@ import Champagne from '../NewYear/Champagne';
 import Fireworks from '../NewYear/Fireworks';
 import PartyHat from '../NewYear/PartyHat';
 import Sparkles from '../NewYear/Sparkles';
+import heads from './heads';
 import { getHoliday, getPreview } from './schedule';
 
 const HolidayContext = createContext(null);
@@ -49,5 +50,19 @@ export const HolidayBackdrop = decoration({
   newyear: <><Fireworks/><Sparkles/></>
 });
 export const HolidayBanner = decoration({ christmas: <Garland/>, newyear: <Banner/> });
-export const HolidayHat = decoration({ christmas: <SantaHat/>, newyear: <PartyHat/> });
 export const HolidayFooter = decoration({ christmas: <Holly/>, newyear: <Champagne/> });
+
+const Hat = decoration({ christmas: <SantaHat/>, newyear: <PartyHat/> });
+
+// goes on the head of the named character, or else on the corner of its parent
+export function HolidayHat({ character }) {
+  const head = heads[character];
+  if (!head) return <Hat/>;
+  const style = {
+    left: `${head.x}%`,
+    top: `${head.y}%`,
+    width: `${head.width}%`,
+    transform: `translateX(-50%) rotate(${head.tilt}deg)`
+  };
+  return <div className="head" style={style}><Hat/></div>;
+}

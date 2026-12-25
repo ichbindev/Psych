@@ -108,6 +108,14 @@
   z-index: 1;
 }
 
+/* 81% of the way down the drawing is the middle of the brim */
+.head .santa-hat {
+  top: 0;
+  left: -13%;
+  width: 130%;
+  transform: translateY(-81%);
+}
+
 /* keeps the hat on screen when the logo fills the width */
 .logo .santa-hat {
   left: 18px;

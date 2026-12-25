@@ -10,16 +10,27 @@
 
 [data-holiday] .picture-container {
   display: block;
-  margin: 22px 16px;
+  /* the hats stick out above the photos */
+  margin: 36px 16px 14px;
 }
 
 [data-holiday] .game-picture {
+  /* keeps the container as tall as its photo, which the hats are placed by */
+  display: block;
   border-width: 3px;
+}
+
+/* a line across a character's forehead that a hat's brim sits on */
+.head {
+  position: absolute;
+  height: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 @media only screen and (max-width: 420px) {
   [data-holiday] .picture-container {
-    margin: 22px auto;
+    margin: 60px auto 10px;
     width: 85%;
   }
 }

@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import App from '../../App';
+import pictures from '../../pictures.json';
+import heads from './heads';
 import { getHoliday, getPreview } from './schedule';
 
 const look = () => document.documentElement.dataset.holiday;
@@ -64,6 +66,10 @@ it('goes back to normal at midnight on January 7', () => {
   wait(3);
   expect(look()).toBeUndefined();
   expect(container.querySelectorAll('[aria-hidden="true"]')).toHaveLength(0);
+});
+
+it('knows where the head is in every picture', () => {
+  expect(Object.keys(heads).sort()).toEqual(pictures.map(picture => picture.name).sort());
 });
 
 it('lets the address override the date', () => {

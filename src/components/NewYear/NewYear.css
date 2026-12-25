@@ -143,6 +143,14 @@
   stroke: #41248a;
 }
 
+/* 88% of the way down the drawing is the bottom of the cone */
+.head .party-hat {
+  top: 0;
+  left: 12%;
+  width: 76%;
+  transform: translateY(-88%);
+}
+
 /* keeps the hat on screen when the logo fills the width */
 .logo .party-hat {
   top: -36px;
