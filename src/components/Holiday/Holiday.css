@@ -20,6 +20,23 @@
   border-width: 3px;
 }
 
+/* the hats stick out above the memory cards too */
+[data-holiday] .memory-board {
+  row-gap: 44px;
+  padding-top: 30px;
+}
+
+/* a matched card's hat goes out of play with its photo */
+.matched .head {
+  animation: out-of-play .5s ease-out calc(var(--flip) + .9s) both;
+}
+
+.settled .head {
+  animation: none;
+  filter: grayscale(1);
+  opacity: .4;
+}
+
 /* a line across a character's forehead that a hat's brim sits on */
 .head {
   position: absolute;
@@ -32,5 +49,24 @@
   [data-holiday] .picture-container {
     margin: 60px auto 10px;
     width: 85%;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  [data-holiday] .memory-board {
+    row-gap: 30px;
+  }
+
+  /* smaller hats for smaller cards */
+  .card-back .santa-hat {
+    top: -20px;
+    left: -12px;
+    width: 44px;
+  }
+
+  .card-back .party-hat {
+    top: -26px;
+    left: -10px;
+    width: 34px;
   }
 }
