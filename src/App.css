@@ -1,3 +1,8 @@
+/* cards that jump at the edge of the board don't make a phone scroll sideways */
+.container {
+  overflow-x: clip;
+}
+
 body {
   background: url(https://i0.wp.com/www.redentertainmentgy.com/wp-content/uploads/2016/06/pineapple-background.jpg);
 }

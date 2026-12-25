@@ -8,8 +8,7 @@ function Header(props) {
           {props.children}
       </div>
       <div className="score text-right">
-        <p>Score: {props.score}</p>
-        <p>High Score: {props.highScore}</p>
+        {props.stats.map(([name, value]) => <p key={name}>{name}: {value}</p>)}
       </div>  
       <hr/>
     </div>);

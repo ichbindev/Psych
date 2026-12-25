@@ -3,17 +3,18 @@ import Picture from '../Picture';
 import './Game.css';
 import originalPictures from '../../pictures.json';
 import Header from "../Header";
-import Footer from "../Footer";
-import Logo from '../Logo';
-import { HolidayBackdrop, HolidayBanner, HolidayHat } from '../Holiday';
+import { loadBest, saveBest } from '../../bestScore';
+import shuffle from '../../shuffle';
 
-// the main component, keeps track of game state and renders most components
+const BEST_KEY = 'psych.classic.highScore';
+
+// the classic game: click every character once without clicking anyone twice
 class Game extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
       pictures: this.initializePictures(),
-      highScore: 0,
+      highScore: loadBest(BEST_KEY) ?? 0,
       score: 0,
       message: "Can you click on all 9 characters without clicking one twice?"
     };
@@ -43,6 +44,11 @@ class Game extends React.Component {
     } else {
       // if it isn't, increase their score 
       const score = this.state.score + 1;
+      // if new score > highScore, update highScore
+      if (score > this.state.highScore) {
+        this.setState({highScore: score});
+        saveBest(BEST_KEY, score);
+      }
 
       // if the user's score is equal to the number of pictures, they win and the game restarts
       if (score === pictures.length) {
@@ -54,13 +60,11 @@ class Game extends React.Component {
         // keep the game running
         // increase the user's score, shuffle the array and save the current state
         pictures[i].isClicked = true;
-        this.shuffle(pictures);
+        shuffle(pictures);
         message = "You know that's right! Keep going.";
         this.setState({
           pictures: pictures,
           score: score,
-          // if new score > highScore, update highScore
-          highScore: score > this.state.highScore ? score : this.state.highScore,
           message: message
         });
       }
@@ -70,32 +74,12 @@ class Game extends React.Component {
   render() {
     return (
       <div>
-        <HolidayBackdrop/>
-        <Logo/>
-        <div className="container rounded text-center">
-          <HolidayBanner/>
-          <Header score={this.state.score} highScore={this.state.highScore}>{this.state.message}</Header>
-          <div className="game-board">
-            {this.state.pictures.map((pic, idx) => <Picture src={pic.src} name={pic.name} value={idx} key={pic.name} onClick={() => this.handleClick(idx)}/>)}
-          </div>
-          <Footer>
-            <span className="footer-pineapple">
-              <HolidayHat/>
-              <span role="img" aria-label="pineapple">🍍</span>
-            </span>
-          </Footer>
+        <Header stats={[['Score', this.state.score], ['High Score', this.state.highScore]]}>{this.state.message}</Header>
+        <div className="game-board">
+          {this.state.pictures.map((pic, idx) => <Picture src={pic.src} name={pic.name} value={idx} key={pic.name} onClick={() => this.handleClick(idx)}/>)}
         </div>
       </div>
     );
-  }
-
-  // shuffles the given array
-  shuffle(pictures) {
-    for (let i = pictures.length - 1; i >= 0; i--) {
-      let j = Math.floor(Math.random() * (i + 1));
-      // swaps elements i and j
-      [pictures[i], pictures[j]] = [pictures[j], pictures[i]];
-    }
   }
 
   restartGame = () => {

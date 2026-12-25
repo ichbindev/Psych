@@ -1,0 +1,23 @@
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  padding: 10px 15px;
+}
+
+.play-again {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+@media only screen and (max-width: 767px) {
+  .memory-board {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .play-again {
+    margin-left: 0;
+  }
+}
