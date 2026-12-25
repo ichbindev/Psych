@@ -1,18 +1,24 @@
-.game-picture { 
+.picture-container {
+  position: relative;
   width: 200px;
-  margin: 10px;
+  margin: 22px 16px;
   transition: transform .2s;
-  border: 2px solid white;
+}
+
+.picture-container:hover {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.game-picture {
+  width: 100%;
+  border: 3px solid white;
   box-shadow: 4px 4px 4px rgba(0, 0, 0, .5);
 }
 
-.game-picture:hover {
-  transform: scale(1.1);
-}
-
 @media only screen and (max-width: 420px) {
-  .game-picture {
-    margin: 10px auto;
-    width: 90%;
+  .picture-container {
+    margin: 22px auto;
+    width: 85%;
   }
 }
