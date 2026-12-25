@@ -1,5 +1,5 @@
 import React from 'react';
-import Holly from '../Christmas/Holly';
+import { HolidayFooter } from '../Holiday';
 import './Footer.css';
 
 function Footer(props) {
@@ -7,9 +7,9 @@ function Footer(props) {
     <div className="footer-text">
       <hr/>
       <div className="footer-content">
-        <Holly/>
+        <HolidayFooter/>
         {props.children}
-        <Holly/>
+        <HolidayFooter/>
       </div>
     </div>
   );

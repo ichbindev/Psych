@@ -1,10 +1,13 @@
 import React from 'react';
 import './App.css';
 import Game from './components/Game'
+import { HolidayProvider } from './components/Holiday'
 
 function App() {
   return (
-    <Game/>
+    <HolidayProvider>
+      <Game/>
+    </HolidayProvider>
   );
 }
 

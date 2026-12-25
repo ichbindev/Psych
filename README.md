@@ -19,6 +19,11 @@ You need Node 22.22.2 or newer. Run these commands in the terminal in a director
 ## How do I use it?
 Head to localhost:5173/Psych/ to see the game. Good luck!
 
+## Holiday styling
+The game wears its Christmas look until midnight on January 1, 2027, then a New Year's look until midnight on January 7, then its normal look. Midnight is in the player's own time zone, and the dates are in [schedule.js](src/components/Holiday/schedule.js).
+
+To see a look on any date, add `?holiday=christmas`, `?holiday=newyear` or `?holiday=none` to the address.
+
 ## Tests
 `npm test` runs the tests once, and `npm run test:watch` reruns them as you edit.
 
