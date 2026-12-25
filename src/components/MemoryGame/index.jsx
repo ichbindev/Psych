@@ -1,16 +1,23 @@
 import React, { useEffect, useReducer } from 'react';
+import { loadBest, saveBest } from '../../bestScore';
 import Header from '../Header';
 import MemoryCard from '../MemoryCard';
 import { FLIP_MS, REVEAL_MS, SAD_MS, newDeck, newGame, reducer } from './memory';
 import './MemoryGame.css';
 
+const BEST_KEY = 'psych.memory.fewestMisses';
+
 const timings = { '--flip': `${FLIP_MS}ms`, '--sad': `${SAD_MS}ms` };
 
 // every character is on two cards, and a turn is two cards: find the pairs
 function MemoryGame() {
-  const [state, dispatch] = useReducer(reducer, null, () => newGame(newDeck()));
-  const { deck, best, flips, up, matched, sad, message } = state;
+  const [state, dispatch] = useReducer(reducer, null, () => newGame(newDeck(), loadBest(BEST_KEY)));
+  const { deck, best, misses, up, matched, sad, message } = state;
   const pairs = deck.length / 2;
+
+  useEffect(() => {
+    if (best !== null) saveBest(BEST_KEY, best);
+  }, [best]);
 
   // two cards are only ever up together when they don't match
   useEffect(() => {
@@ -25,7 +32,7 @@ function MemoryGame() {
 
   return (
     <div>
-      <Header stats={[['Matches Left', pairs - matched.length], ['Card Flips', flips], ['Fewest Flips', best ?? '–']]}>
+      <Header stats={[['Matches Left', pairs - matched.length], ['Misses', misses], ['Fewest Misses', best ?? '–']]}>
         <span role="status">{message}</span>
         {matched.length === pairs && (
           <button type="button" className="btn btn-light play-again" onClick={() => dispatch({ type: 'deal', deck: newDeck() })}>

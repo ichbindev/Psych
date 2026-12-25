@@ -3,7 +3,7 @@
 ## What is Psych?
 Psych is an interactive memory game built with React. You must click on each character exactly once to win. It won't be easy, they shuffle on every click.
 
-The switch at the top changes to Memory Match, where every character is on two face-down cards. Turn over two at a time and find all the pairs in as few flips as you can.
+The switch at the top changes to Memory Match, where every character is on two face-down cards. Turn over two at a time and find all the pairs with as few misses as you can. Both games save their best score in the browser.
 
 ## Live Site
 

@@ -3,7 +3,10 @@ import Picture from '../Picture';
 import './Game.css';
 import originalPictures from '../../pictures.json';
 import Header from "../Header";
+import { loadBest, saveBest } from '../../bestScore';
 import shuffle from '../../shuffle';
+
+const BEST_KEY = 'psych.classic.highScore';
 
 // the classic game: click every character once without clicking anyone twice
 class Game extends React.Component {
@@ -11,7 +14,7 @@ class Game extends React.Component {
     super(props);
     this.state = {
       pictures: this.initializePictures(),
-      highScore: 0,
+      highScore: loadBest(BEST_KEY) ?? 0,
       score: 0,
       message: "Can you click on all 9 characters without clicking one twice?"
     };
@@ -41,6 +44,11 @@ class Game extends React.Component {
     } else {
       // if it isn't, increase their score 
       const score = this.state.score + 1;
+      // if new score > highScore, update highScore
+      if (score > this.state.highScore) {
+        this.setState({highScore: score});
+        saveBest(BEST_KEY, score);
+      }
 
       // if the user's score is equal to the number of pictures, they win and the game restarts
       if (score === pictures.length) {
@@ -57,8 +65,6 @@ class Game extends React.Component {
         this.setState({
           pictures: pictures,
           score: score,
-          // if new score > highScore, update highScore
-          highScore: score > this.state.highScore ? score : this.state.highScore,
           message: message
         });
       }

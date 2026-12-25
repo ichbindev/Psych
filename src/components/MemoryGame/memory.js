@@ -13,39 +13,42 @@ export const newDeck = () => shuffle([...pictures, ...pictures].map(({ name, src
 
 export const newGame = (deck, best = null) => ({
   deck,
-  best, // the fewest flips it has taken to match every card
-  flips: 0,
+  best, // the fewest misses in a finished game, or null before there is one
+  misses: 0, // how many times two cards didn't match
   up: [], // the positions of the cards turned over this turn
   matched: [], // the names of the characters that were found
   sad: false,
   message: `Can you find all ${pictures.length} matching pairs?`
 });
 
+function winMessage(misses) {
+  if (misses === 0) return 'You matched everyone without a miss! I hear that.';
+  return `You matched everyone with ${misses} ${misses === 1 ? 'miss' : 'misses'}! I hear that.`;
+}
+
 function flip(state, index) {
-  const { deck, up, matched, best } = state;
+  const { deck, up, matched, misses, best } = state;
   const { name } = deck[index];
   // two cards that don't match have to turn back before the next turn
   if (up.length === 2 || up.includes(index) || matched.includes(name)) return state;
 
-  const flips = state.flips + 1;
   if (up.length === 0) {
-    return { ...state, flips, up: [index], message: `You found ${name}. Now find the match!` };
+    return { ...state, up: [index], message: `You found ${name}. Now find the match!` };
   }
   if (deck[up[0]].name !== name) {
-    return { ...state, flips, up: [...up, index] };
+    return { ...state, up: [...up, index] };
   }
 
   const found = [...matched, name];
   if (found.length < deck.length / 2) {
-    return { ...state, flips, up: [], matched: found, message: "You know that's right! Keep going." };
+    return { ...state, up: [], matched: found, message: "You know that's right! Keep going." };
   }
   return {
     ...state,
-    flips,
     up: [],
     matched: found,
-    best: best === null ? flips : Math.min(best, flips),
-    message: `You matched everyone in ${flips} flips! I hear that.`
+    best: best === null ? misses : Math.min(best, misses),
+    message: winMessage(misses)
   };
 }
 
@@ -54,7 +57,7 @@ export function reducer(state, action) {
     case 'flip':
       return flip(state, action.index);
     case 'mismatch':
-      return { ...state, sad: true, message: "Those two don't match, c'mon son!" };
+      return { ...state, sad: true, misses: state.misses + 1, message: "Those two don't match, c'mon son!" };
     case 'turnBack':
       return { ...state, sad: false, up: [] };
     case 'deal':

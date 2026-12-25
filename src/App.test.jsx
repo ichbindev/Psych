@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import pictures from './pictures.json';
@@ -60,7 +60,22 @@ it('forgets the clicked characters when a new game starts', async () => {
 it('wins after every character is clicked once, then starts over', async () => {
   await clickAll(names);
   expect(screen.getByText('You won! I hear that.')).toBeInTheDocument();
+  expect(screen.getByText('High Score: 9')).toBeInTheDocument();
   expect(screen.getByText('Score: 0')).toBeInTheDocument();
   await click('Shawn');
   expect(screen.getByText('Score: 1')).toBeInTheDocument();
+});
+
+it('still has the high score on the next visit', async () => {
+  await clickAll(['Shawn', 'Gus']);
+  cleanup();
+  render(<App />);
+  expect(screen.getByText('Score: 0')).toBeInTheDocument();
+  expect(screen.getByText('High Score: 2')).toBeInTheDocument();
+});
+
+it('plays on when the browser refuses to save', async () => {
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('refused'); });
+  await click('Shawn');
+  expect(screen.getByText('High Score: 1')).toBeInTheDocument();
 });
