@@ -12,7 +12,7 @@ const timings = { '--flip': `${FLIP_MS}ms`, '--sad': `${SAD_MS}ms` };
 // every character is on two cards, and a turn is two cards: find the pairs
 function MemoryGame() {
   const [state, dispatch] = useReducer(reducer, null, () => newGame(newDeck(), loadBest(BEST_KEY)));
-  const { deck, best, misses, up, matched, sad, message } = state;
+  const { deck, round, best, misses, up, matched, sad, message } = state;
   const pairs = deck.length / 2;
 
   useEffect(() => {
@@ -44,7 +44,7 @@ function MemoryGame() {
         {deck.map((card, index) => (
           <MemoryCard
             // a new deck gets new cards, so nobody sees the new faces as the old ones turn over
-            key={`${index} ${card.name}`}
+            key={`${round} ${index}`}
             name={card.name}
             src={card.src}
             position={index + 1}

@@ -56,7 +56,9 @@
   [data-holiday] .memory-board {
     row-gap: 30px;
   }
+}
 
+@media only screen and (max-width: 991px) {
   /* smaller hats for smaller cards */
   .card-back .santa-hat {
     top: -20px;

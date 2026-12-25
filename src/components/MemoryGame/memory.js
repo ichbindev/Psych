@@ -11,8 +11,9 @@ export const SAD_MS = 800;
 // two shuffled cards for every character
 export const newDeck = () => shuffle([...pictures, ...pictures].map(({ name, src }) => ({ name, src })));
 
-export const newGame = (deck, best = null) => ({
+export const newGame = (deck, best = null, round = 1) => ({
   deck,
+  round, // goes up with every new deck
   best, // the fewest misses in a finished game, or null before there is one
   misses: 0, // how many times two cards didn't match
   up: [], // the positions of the cards turned over this turn
@@ -61,7 +62,7 @@ export function reducer(state, action) {
     case 'turnBack':
       return { ...state, sad: false, up: [] };
     case 'deal':
-      return newGame(action.deck, state.best);
+      return newGame(action.deck, state.best, state.round + 1);
     default:
       return state;
   }

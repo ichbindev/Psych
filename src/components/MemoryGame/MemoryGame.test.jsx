@@ -100,6 +100,18 @@ it('remembers the fewest misses over several games, down to none', () => {
   stats(0, 0, 0);
 });
 
+it('deals new cards even when the same characters land in the same places', () => {
+  vi.spyOn(Math, 'random').mockReturnValue(0);
+  matchAll();
+  fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
+  const before = cards();
+  matchAll();
+  fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
+  const after = cards();
+  expect(after.map(nameOf)).toEqual(before.map(nameOf));
+  after.forEach((card, i) => expect(card).not.toBe(before[i]));
+});
+
 it('does not raise the fewest misses after a worse game', () => {
   const deck = newDeck();
   const start = { ...newGame(deck, 2), misses: 5 };
