@@ -1,10 +1,10 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "684322a1583f47f98b55f4c4655023fa",
+    "revision": "ff6e70a950c6c1d62b943b43e4cb0535",
     "url": "/Psych/index.html"
   },
   {
-    "revision": "0b3c525e933686c594b8",
+    "revision": "b7936f4e6a0b9660321c",
     "url": "/Psych/static/css/main.1ee39224.chunk.css"
   },
   {
@@ -12,8 +12,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/Psych/static/js/2.e2190cac.chunk.js"
   },
   {
-    "revision": "0b3c525e933686c594b8",
-    "url": "/Psych/static/js/main.4891105c.chunk.js"
+    "revision": "b7936f4e6a0b9660321c",
+    "url": "/Psych/static/js/main.ad512957.chunk.js"
   },
   {
     "revision": "bbd9797bfd62ac362297",
