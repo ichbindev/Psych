@@ -5,7 +5,6 @@ import originalPictures from '../../pictures.json';
 import Header from "../Header";
 import Footer from "../Footer";
 import Logo from '../Logo';
-import { HolidayBackdrop, HolidayBanner, HolidayHat } from '../Holiday';
 
 // the main component, keeps track of game state and renders most components
 class Game extends React.Component {
@@ -70,20 +69,13 @@ class Game extends React.Component {
   render() {
     return (
       <div>
-        <HolidayBackdrop/>
         <Logo/>
         <div className="container rounded text-center">
-          <HolidayBanner/>
           <Header score={this.state.score} highScore={this.state.highScore}>{this.state.message}</Header>
           <div className="game-board">
             {this.state.pictures.map((pic, idx) => <Picture src={pic.src} name={pic.name} value={idx} key={pic.name} onClick={() => this.handleClick(idx)}/>)}
           </div>
-          <Footer>
-            <span className="footer-pineapple">
-              <HolidayHat/>
-              <span role="img" aria-label="pineapple">🍍</span>
-            </span>
-          </Footer>
+          <Footer><span role="img" aria-label="pineapple">🍍</span></Footer>
         </div>
       </div>
     );
