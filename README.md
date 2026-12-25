@@ -9,7 +9,7 @@ Check out a version deployed online [here](https://ichbindev.github.io/Psych/).
 
 ## Running Locally
 
-Run these commands in the terminal in a directory of your choice:
+You need Node 22.22.2 or newer. Run these commands in the terminal in a directory of your choice:
   
     git clone git@github.com:ichbindev/Psych.git
     cd Psych
@@ -17,4 +17,10 @@ Run these commands in the terminal in a directory of your choice:
     npm start
 
 ## How do I use it?
-Head to localhost:3000 to see the game. Good luck!
+Head to localhost:5173/Psych/ to see the game. Good luck!
+
+## Tests
+`npm test` runs the tests once, and `npm run test:watch` reruns them as you edit.
+
+## Deploying
+Every push to `main` runs the tests, builds the site and deploys it to GitHub Pages through [GitHub Actions](.github/workflows/deploy.yml). Pull requests are tested and built, but not deployed.
