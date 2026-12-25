@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { HolidayHat } from '../Holiday';
 import logo from '../Logo/logo';
 import './MemoryCard.css';
 
@@ -32,11 +31,9 @@ function MemoryCard(props) {
     >
       <span className="card-inner">
         <span className="card-side card-back">
-          <HolidayHat/>
           <img className="card-logo" src={logo} alt=""/>
         </span>
         <span className="card-side card-face">
-          <HolidayHat character={props.name}/>
           <img className="card-photo" src={src} alt=""/>
           {matched && <span className="card-check">✓</span>}
           {sad && <span className="card-sad">😢</span>}
