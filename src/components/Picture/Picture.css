@@ -1,7 +1,9 @@
 .picture-container {
   position: relative;
+  /* stretches the photos in a row to the same height */
+  display: flex;
   width: 200px;
-  margin: 22px 16px;
+  margin: 10px;
   transition: transform .2s;
 }
 
@@ -12,13 +14,13 @@
 
 .game-picture {
   width: 100%;
-  border: 3px solid white;
+  border: 2px solid white;
   box-shadow: 4px 4px 4px rgba(0, 0, 0, .5);
 }
 
 @media only screen and (max-width: 420px) {
   .picture-container {
-    margin: 22px auto;
-    width: 85%;
+    margin: 10px auto;
+    width: 90%;
   }
 }

@@ -1,3 +1,12 @@
+[data-holiday="christmas"] body {
+  /* a wintry night tint over the pineapples, so the snow shows up */
+  background: linear-gradient(rgba(8, 28, 66, .65), rgba(8, 28, 66, .65)), url(https://i0.wp.com/www.redentertainmentgy.com/wp-content/uploads/2016/06/pineapple-background.jpg);
+}
+
+[data-holiday="christmas"] .container {
+  background-color: #7d0f14;
+}
+
 /* decorations never get in the way of a click */
 .snowfall,
 .garland,
@@ -97,6 +106,18 @@
   width: 78px;
   transform: rotate(-22deg);
   z-index: 1;
+}
+
+/* keeps the hat on screen when the logo fills the width */
+.logo .santa-hat {
+  left: 18px;
+}
+
+.footer-pineapple .santa-hat {
+  top: -8px;
+  left: 6px;
+  width: 44px;
+  transform: rotate(-8deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
